@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Aperture: pre-token protocols, priced before they mint</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hero">
+  <img class="hero-img" src="cover.jpg" alt="Radar cover art, generated">
+  <div class="hero-text">
+    <h1>Launch Aperture</h1>
+    <p class="tagline">What a launch is worth, before the token exists.</p>
+    <p class="sub">198 pre-token protocols, priced from a size curve fitted on 128 live-token comps. Cover art is generated; every number below is computed from the sealed snapshot.</p>
+  </div>
+</header>
+
+<section id="kpis" class="kpis" aria-label="Key numbers"></section>
+
+<nav class="tabs" aria-label="Views">
+  <button data-tab="board" class="active">Board</button>
+  <button data-tab="live">Live tokens</button>
+  <button data-tab="model">Proof &amp; checks</button>
+</nav>
+
+<main>
+  <section id="tab-board" class="tab active">
+    <div class="filters">
+      <label>Verdict
+        <select id="f-verdict">
+          <option value="">All verdicts</option>
+          <option value="FARM">FARM</option>
+          <option value="MARGINAL">MARGINAL</option>
+          <option value="SKIP">SKIP</option>
+        </select>
+      </label>
+      <label>Category
+        <select id="f-category"><option value="">All categories</option></select>
+      </label>
+      <label>Chain
+        <select id="f-chain"><option value="">All chains</option></select>
+      </label>
+      <label>Search
+        <input id="f-search" type="search" placeholder="Protocol name or slug">
+      </label>
+      <button id="export-csv" type="button">Export CSV</button>
+      <button id="export-json" type="button">Export JSON</button>
+    </div>
+    <p id="board-count" class="count"></p>
+    <div class="table-wrap">
+      <table id="board-table">
+        <thead>
+          <tr>
+            <th data-sort="rank">#</th>
+            <th data-sort="name">Protocol</th>
+            <th data-sort="category">Category</th>
+            <th data-sort="tvl_usd">TVL</th>
+            <th data-sort="implied_value_usd">Implied</th>
+            <th data-sort="odds">Odds</th>
+            <th data-sort="verdict">Verdict</th>
+            <th data-sort="net_per_hour_usd">Net / h</th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+    <div id="almost" class="almost"></div>
+    <div id="scatter" class="scatter">
+      <h2>Price cloud</h2>
+      <p class="hint">Each dot is a ranked protocol: log TVL against log implied value. The line is the size curve at 50% odds.</p>
+      <svg id="scatter-svg" viewBox="0 0 720 360" role="img" aria-label="Scatter of log TVL versus log implied value"></svg>
+    </div>
+  </section>
+
+  <section id="tab-live" class="tab">
+    <h2>Live tokens</h2>
+    <p class="hint">The 128 priced comps the size curve was fitted on, with the curve's prediction beside each actual market cap.</p>
+    <div id="live-body" class="live-body"></div>
+  </section>
+
+  <section id="tab-model" class="tab">
+    <h2>Proof &amp; checks</h2>
+    <div id="model-body" class="model-body"></div>
+  </section>
+
+  <section id="detail" class="detail" hidden>
+    <button id="detail-close" type="button">Close detail</button>
+    <div id="detail-body"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Launch Aperture · snapshot 2026-11-14 · static and offline · no external requests.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
