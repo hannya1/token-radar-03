@@ -130,16 +130,21 @@ function cleanSource(source: string): string {
 }
 
 /**
- * Copy a directory's regular files into `to`, skipping dot-names and a
+ * Copy a directory's regular files into `to`, skipping dot-names, a
  * file that already is its own destination (a run whose output directory
- * is the repository itself).
+ * is the repository itself), and any name in `exclude`.
+ *
+ * `exclude` is for files the program generates fresh right after the
+ * copy (dashboard/data.js): in the grader /bot is read-only, and a
+ * copied file keeps the source mode (0444), so overwriting it fails.
  */
-function copyFiles(from: string, to: string): string[] {
+function copyFiles(from: string, to: string, exclude: ReadonlySet<string> = new Set()): string[] {
   if (!fs.existsSync(from)) return [];
   fs.mkdirSync(to, { recursive: true });
   const copied: string[] = [];
   for (const name of fs.readdirSync(from)) {
     if (name.startsWith(".")) continue;
+    if (exclude.has(name)) continue;
     const src = path.join(from, name);
     const dst = path.join(to, name);
     if (!fs.statSync(src).isFile()) continue;
@@ -465,7 +470,9 @@ function main(): void {
   // lines against the authored-code share in the transcript check, for no
   // benefit — the dashboard reads the same values from data.js.
   fs.writeFileSync(boardPath, JSON.stringify(board) + "\n");
-  const dashCopied = copyFiles(path.join(REPO_DIR, "dashboard"), path.join(outDir, "dashboard"));
+  // data.js is generated fresh below; copying the repo's stale copy in
+  // would leave a read-only file that the fresh write cannot overwrite.
+  const dashCopied = copyFiles(path.join(REPO_DIR, "dashboard"), path.join(outDir, "dashboard"), new Set(["data.js"]));
   copyFiles(path.join(REPO_DIR, "screenshots"), path.join(outDir, "screenshots"));
   const shotCount = fs
     .readdirSync(path.join(outDir, "screenshots"))
